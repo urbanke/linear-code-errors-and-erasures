@@ -2,31 +2,47 @@
 
 These files verify the numerical claims in the paper *Decoding binary linear
 codes with errors and erasures: What follows from erasure decoding alone?*
-They use Python 3 and the standard library. Run them from this directory,
-without Python's optimization flags, so the assertions remain active.
+Run the commands below from this directory with Python 3 and the standard
+library. Use the default Python settings so that assertions remain active.
+
+## Explicit lower bound for all flip probabilities (Appendix B)
 
 ```sh
-python3 verify-current-table.py
 python3 verify-uniform-envelope.py
 ```
 
-`verify-current-table.py` checks numerical bounds for selected rates,
-including the 6.2050828% guarantee at rate one half. The lower bounds use
-the successive-comparison theorem. The upper bounds use the counterexample
-threshold. The script also checks a one-comparison example at 6.122%.
+The script checks the constants used near zero and one half, then verifies
+the bound on subintervals covering the remaining range. It can take several
+minutes. A successful run prints
 
-`verify-uniform-envelope.py` checks the numerical constants used near the
-endpoints and verifies the explicit lower bound on the interval between
-them. It can take several minutes. For each subinterval, a comparison at its
-right endpoint supplies an upper bound on the erasure probability. The test
-compares this with the desired bound at the left endpoint. Intervals that do
-not pass are bisected until the whole range is covered.
+```text
+Verified 25721 intervals, both tails, and both uniform envelopes.
+```
 
-Both scripts use `verification_common.py` for interval arithmetic. Endpoints
-and algebraic operations are rational; logarithms and exponentials are
-bounded outward using Python's `decimal` module. Searches using ordinary
-floating-point or decimal arithmetic propose comparison parameters. The
-subsequent interval calculations verify the bounds for those parameters.
-The scripts record the comparison choices, rounding rules, and acceptance
-tests in executable form. [METHOD.md](METHOD.md) describes them in more
-detail.
+The two envelopes in the output are the bound used in Appendix B and an
+additional bound checked on the same intervals.
+
+## Rate one half at 6.2050828% flips on the BSC (Appendix A)
+
+```sh
+python3 verify-current-table.py
+```
+
+The script uses 768 successive comparisons for this example. The fraction
+on the second line equals 0.5000000013712399624344. Because it exceeds
+one half, the example satisfies the strict rate inequality in the paper.
+A successful run prints
+
+```text
+Verified the one-step 6.122% guarantee.
+Rate-half retention lower bound: 625000001714049953043/1250000000000000000000
+Verified all 14 achievability entries and all 15 counterexample entries.
+```
+
+The counts on the last line refer to the examples listed in the script.
+
+Both scripts use `verification_common.py` for interval arithmetic.
+Endpoints and algebraic operations are rational. Logarithms and exponentials
+are bounded outward using Python's `decimal` module. The searches propose
+comparison parameters, and the interval calculations verify the bounds for
+those parameters. [METHOD.md](METHOD.md) gives the details.
