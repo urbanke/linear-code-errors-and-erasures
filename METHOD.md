@@ -1,7 +1,7 @@
 # Details of the numerical verification
 
 The functions and retention probabilities below are those in the paper's
-successive-comparison theorem. The Python scripts are the authoritative
+successive-comparison lemma. The Python scripts are the authoritative
 record of the parameter choices and arithmetic.
 
 ## Numerical bounds for selected rates
